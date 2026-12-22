@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>岳陽樓 · 千年名楼数字导览</title>
+  <meta name="description" content="岳阳楼文化数字导览：从历史沿革、建筑特色、诗文文化到游览路线与互动问答，一楼越千年，读懂洞庭天下水。" />
+  <meta name="theme-color" content="#06151a" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306151a'/%3E%3Cpath d='M10 26h44M16 26c2-8 8-13 16-13s14 5 16 13M20 38h24M24 38v12M40 38v12M14 52h36' fill='none' stroke='%23e7b96f' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+  <noscript>
+    <style>
+      #app { opacity: 1 !important; }
+      .loader { display: none !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+      body { overflow: auto !important; }
+    </style>
+  </noscript>
+</head>
+<body class="is-loading">
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="loader" id="loader" role="status" aria-live="polite">
+    <div class="loader-mark" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 26h44M16 26c2-8 8-13 16-13s14 5 16 13M20 38h24M24 38v12M40 38v12M14 52h36" />
+      </svg>
+    </div>
+    <p class="loader-title">岳陽樓</p>
+    <p class="loader-text" id="loaderText">展卷 · 登楼</p>
+    <div class="loader-track"><i id="loaderBar"></i></div>
+    <span class="loader-pct" id="loaderPct">0%</span>
+  </div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="#top" aria-label="岳陽樓数字导览 · 返回顶部">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9h18M5 9c1-3 3.5-5 7-5s6 2 7 5M7 14h10M9 14v5M15 14v5M5 20h14" />
+        </svg>
+      </span>
+      <span class="brand-text">岳陽樓<em>数字导览</em></span>
+    </a>
+
+    <nav class="nav-links" aria-label="页面导航">
+      <span class="nav-indicator" aria-hidden="true"></span>
+      <a href="#history" class="active">历史沿革</a>
+      <a href="#architecture">建筑特色</a>
+      <a href="#poetry">诗文文化</a>
+      <a href="#route">游览路线</a>
+      <a href="#dongting-south">洞庭南路</a>
+      <a href="#quiz">互动问答</a>
+    </nav>
+
+    <span class="nav-period">洞庭 · 巴陵</span>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+    <span class="nav-progress" aria-hidden="true"><i id="navProgress"></i></span>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <a href="#history">01 历史沿革</a>
+    <a href="#architecture">02 建筑特色</a>
+    <a href="#poetry">03 诗文文化</a>
+    <a href="#route">04 游览路线</a>
+    <a href="#dongting-south">05 洞庭南路</a>
+    <a href="#quiz">06 互动问答</a>
+  </div>
+
+  <main id="app">
+    <!-- 首屏 -->
+    <section class="hero" id="top">
+      <div class="hero-media" aria-hidden="true">
+        <img src="assets/images/hero-tower.jpg" alt="" fetchpriority="high" decoding="async" />
+      </div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-grid" aria-hidden="true"></div>
+      <span class="orb orb-a" aria-hidden="true"></span>
+      <span class="orb orb-b" aria-hidden="true"></span>
+
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="pulse"></span>洞庭天下水 · 岳阳天下楼</p>
+          <h1>
+            <span class="hero-title">岳陽樓</span>
+            <span class="hero-en">YUEYANG TOWER · SINCE 215</span>
+          </h1>
+          <p class="hero-sub">一楼越千年，忧乐照江湖</p>
+          <p class="lede">
+            从鲁肃的阅军楼，到范仲淹笔下的“先忧后乐”。登临三层盔顶，读一篇记、两首诗，
+            在洞庭湖风里，读懂一座楼为何能成为中国人的精神坐标。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#history">
+              开始登楼
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+            </a>
+            <a class="btn btn-ghost" href="#quiz">直接答题</a>
+          </div>
+          <dl class="hero-facts">
+            <div>
+              <dt><span class="num" data-count="1700" data-dec="0">0</span><small>+</small></dt>
+              <dd>年历史沿革</dd>
+            </div>
+            <div>
+              <dt><span class="num" data-count="19.42" data-dec="2">0</span><small>m</small></dt>
+              <dd>主楼通高</dd>
+            </div>
+            <div>
+              <dt><span class="num" data-count="3" data-dec="0">0</span><small>层</small></dt>
+              <dd>飞檐盔顶</dd>
+            </div>
+          </dl>
+        </div>
+
+        <aside class="hero-side" aria-label="岳阳楼题句">
+          <p class="couplet-vertical">洞庭天下水<br />岳阳天下楼</p>
+          <span class="hero-seal" aria-hidden="true">岳陽樓</span>
+          <span class="hero-side-note">明 · 魏允贞《岳阳楼》</span>
+        </aside>
+      </div>
+
+      <div class="hero-bottom">
+        <p class="hero-meta"><span>湖南 · 岳阳</span><i></i><span>全国重点文物保护单位</span><i></i><span>国家 5A 级旅游景区</span></p>
+        <a class="hero-scroll" href="#history" aria-label="向下浏览历史沿革"><span></span></a>
+      </div>
+
+      <svg class="waves" viewBox="0 0 2880 180" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="waveGold" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e7b96f" stop-opacity=".22" />
+            <stop offset=".5" stop-color="#e7b96f" stop-opacity=".05" />
+            <stop offset="1" stop-color="#06151a" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="waveMint" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#43e0a8" stop-opacity=".14" />
+            <stop offset="1" stop-color="#06151a" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <g class="wave wave-1">
+          <path d="M0,88 C240,38 480,138 720,88 C960,38 1200,138 1440,88 C1680,38 1920,138 2160,88 C2400,38 2640,138 2880,88 L2880,180 L0,180 Z" fill="url(#waveGold)" />
+          <path d="M0,88 C240,38 480,138 720,88 C960,38 1200,138 1440,88 C1680,38 1920,138 2160,88 C2400,38 2640,138 2880,88 L2880,180 L0,180 Z" fill="url(#waveGold)" transform="translate(2880 0)" />
+        </g>
+        <g class="wave wave-2">
+          <path d="M0,126 C240,170 480,82 720,126 C960,170 1200,82 1440,126 C1680,170 1920,82 2160,126 C2400,170 2640,82 2880,126 L2880,180 L0,180 Z" fill="url(#waveMint)" />
+          <path d="M0,126 C240,170 480,82 720,126 C960,170 1200,82 1440,126 C1680,170 1920,82 2160,126 C2400,170 2640,82 2880,126 L2880,180 L0,180 Z" fill="url(#waveMint)" transform="translate(2880 0)" />
+        </g>
+      </svg>
+    </section>
+
+    <!-- 01 历史沿革 -->
+    <section class="section" id="history">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="sec-index">01</span>
+          <div class="sec-title">
+            <span class="sec-kicker">历史沿革 / A THOUSAND YEARS</span>
+            <h2>一楼与一座城的千年</h2>
+          </div>
+          <p class="sec-desc">从阅军楼到岳阳楼，从江湖形胜到“先忧后乐”。屡毁屡修的一千七百年，留下的不只是木构，更是一种精神。</p>
+        </div>
+
+        <div class="history-layout">
+          <aside class="history-visual reveal" aria-live="polite">
+            <figure class="history-figure">
+              <img src="assets/images/ancient-1804.jpg" alt="清嘉庆九年《巴陵县志》中的岳阳楼图" loading="lazy" decoding="async" />
+              <div class="history-figure-shade" aria-hidden="true"></div>
+              <div class="history-overlay">
+                <p class="history-era" id="historyEra">东汉 · 建安二十年</p>
+                <p class="history-year" id="historyYear">215</p>
+                <h3 id="historyTitle">肇始 · 阅军楼</h3>
+                <p id="historyDesc">东吴大将鲁肃在洞庭湖与长江交汇处筑巴丘城，于西门城楼操练水军，是为阅军楼，岳阳楼之前身。</p>
+              </div>
+            </figure>
+            <figcaption class="history-caption">
+              <span>图 · 清嘉庆九年《巴陵县志》岳阳楼图</span>
+              <span>现存主楼沿袭清光绪六年形制</span>
+            </figcaption>
+          </aside>
+
+          <div class="history-list" id="historyList" role="tablist" aria-label="岳阳楼历史时间轴">
+            <span class="history-progress" id="historyProgress" aria-hidden="true"></span>
+            <button class="history-item is-active" type="button" role="tab" aria-selected="true" data-index="0">
+              <div class="h-top"><span class="h-year">215</span><span class="h-tag">肇始</span></div>
+              <h3>阅军楼立于巴丘</h3>
+              <p>鲁肃筑巴丘城，在临湖西门建楼阅军。一座军事哨楼，意外成为千年名楼的起点。</p>
+            </button>
+            <button class="history-item" type="button" role="tab" aria-selected="false" data-index="1">
+              <div class="h-top"><span class="h-year">716</span><span class="h-tag">定名</span></div>
+              <h3>张说扩建，岳阳楼渐显</h3>
+              <p>唐开元四年，张说谪守岳州，扩建城楼。此后“岳阳楼”之名渐显，文人登临题咏渐盛。</p>
+            </button>
+            <button class="history-item" type="button" role="tab" aria-selected="false" data-index="2">
+              <div class="h-top"><span class="h-year">1045—1046</span><span class="h-tag">名篇</span></div>
+              <h3>滕子京重修，范仲淹作记</h3>
+              <p>北宋庆历五年，滕子京重修岳阳楼；次年，范仲淹应约作《岳阳楼记》，“先忧后乐”自此成为楼的精神底色。</p>
+            </button>
+            <button class="history-item" type="button" role="tab" aria-selected="false" data-index="3">
+              <div class="h-top"><span class="h-year">1880</span><span class="h-tag">重修</span></div>
+              <h3>光绪六年，留存今日形制</h3>
+              <p>清光绪六年，岳州知府张德容主持重修。现存主楼基本沿袭此次重修的三层盔顶形制。</p>
+            </button>
+            <button class="history-item" type="button" role="tab" aria-selected="false" data-index="4">
+              <div class="h-top"><span class="h-year">1984</span><span class="h-tag">大修</span></div>
+              <h3>落架大修，整旧如旧</h3>
+              <p>按“整旧如旧”原则落架大修，保留纯木榫卯结构与清代建筑风貌，让古楼真正“活”在当下。</p>
+            </button>
+            <button class="history-item" type="button" role="tab" aria-selected="false" data-index="5">
+              <div class="h-top"><span class="h-year">1988 · 2011</span><span class="h-tag">国保 · 5A</span></div>
+              <h3>从全国重点文保到国家 5A</h3>
+              <p>1988 年列为全国重点文物保护单位；2011 年，岳阳楼—君山岛景区晋升国家 5A 级旅游景区。</p>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 建筑特色 -->
+    <section class="section section-alt" id="architecture">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="sec-index">02</span>
+          <div class="sec-title">
+            <span class="sec-kicker">建筑特色 / CRAFT &amp; STRUCTURE</span>
+            <h2>不用一钉，撑起三层盔顶</h2>
+          </div>
+          <p class="sec-desc">三层、四柱、飞檐、盔顶，皆以纯木相承。四根楠木金柱与廊柱、檐柱以插榫法咬合，柱上架梁，梁上立柱。</p>
+        </div>
+
+        <div class="arch-layout">
+          <div class="arch-stage reveal">
+            <figure class="arch-figure">
+              <img src="assets/images/tower-front.jpg" alt="岳阳楼主楼正面，三层飞檐与金色盔顶" loading="lazy" decoding="async" />
+              <div class="arch-grid" aria-hidden="true"></div>
+              <div class="arch-scan" aria-hidden="true"></div>
+              <div class="arch-shade" aria-hidden="true"></div>
+              <span class="arch-hint"><i></i>点击金点 · 拆解名楼</span>
+
+              <button class="arch-pin is-active" type="button" data-key="roof" style="--x:50%;--y:21%" aria-label="查看盔顶结构">
+                <span class="pin-num">01</span><span class="pin-label">盔顶</span>
+              </button>
+              <button class="arch-pin" type="button" data-key="eave" style="--x:26%;--y:44%" aria-label="查看飞檐结构">
+                <span class="pin-num">02</span><span class="pin-label">飞檐</span>
+              </button>
+              <button class="arch-pin" type="button" data-key="dougong" style="--x:50%;--y:36%" aria-label="查看如意斗拱">
+                <span class="pin-num">03</span><span class="pin-label">如意斗拱</span>
+              </button>
+              <button class="arch-pin" type="button" data-key="column" style="--x:50%;--y:56%" aria-label="查看楠木金柱">
+                <span class="pin-num">04</span><span class="pin-label">楠木金柱</span>
+              </button>
+              <button class="arch-pin" type="button" data-key="joint" style="--x:68%;--y:53%" aria-label="查看纯木榫卯">
+                <span class="pin-num">05</span><span class="pin-label">纯木榫卯</span>
+              </button>
+            </figure>
+
+            <div class="arch-caisson">
+              <img src="assets/images/caisson.jpg" alt="岳阳楼内藻井，红底旋纹如涡" loading="lazy" decoding="async" />
+              <div>
+                <span class="mini-kicker">抬头，见藻井</span>
+                <p>楼内藻井层层收拢，红底旋纹如洞庭漩涡，是木构之上的一处浪漫。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="arch-panel reveal">
+            <div class="arch-tabs" id="archTabs" role="tablist" aria-label="建筑特色细部"></div>
+            <div class="arch-detail" id="archDetail" role="tabpanel" aria-live="polite"></div>
+            <div class="arch-metrics">
+              <div><b>19.42<small>m</small></b><span>主楼通高</span></div>
+              <div><b>17.24<small>m</small></b><span>面宽</span></div>
+              <div><b>250.66<small>㎡</small></b><span>占地</span></div>
+            </div>
+            <p class="arch-quote">“三层、四柱、飞檐、盔顶，皆以纯木相承。”</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 诗文文化 -->
+    <section class="section" id="poetry">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="sec-index">03</span>
+          <div class="sec-title">
+            <span class="sec-kicker">诗文文化 / POETRY &amp; MEMORY</span>
+            <h2>一楼何奇，半部文章</h2>
+          </div>
+          <p class="sec-desc">杜甫在此看见乾坤，孟浩然在此听见波涛，范仲淹在此写下忧乐。楼以文传，文以楼生。</p>
+        </div>
+
+        <div class="poem-tabs reveal" id="poemTabs" role="tablist" aria-label="选择诗文"></div>
+
+        <div class="poetry-layout">
+          <div class="poem-scroll reveal" role="tabpanel" aria-live="polite">
+            <span class="poem-rule poem-rule-a" aria-hidden="true"></span>
+            <span class="poem-rule poem-rule-b" aria-hidden="true"></span>
+            <div class="poem-paper" id="poemText"></div>
+            <span class="poem-seal" aria-hidden="true">岳陽樓</span>
+            <p class="poem-foot" id="poemFoot"></p>
+          </div>
+
+          <aside class="poem-aside reveal">
+            <figure class="poem-photo">
+              <img src="assets/images/wooden-screen.jpg" alt="岳阳楼二楼《岳阳楼记》木雕屏，清张照书" loading="lazy" decoding="async" />
+              <div class="poem-photo-shade" aria-hidden="true"></div>
+              <figcaption id="poemPhotoCaption">二楼《岳阳楼记》雕屏 · 清 · 张照书</figcaption>
+            </figure>
+            <div class="poem-meta">
+              <span class="dynasty-tag" id="poemDynasty">唐</span>
+              <div>
+                <h3 id="poemTitle">登岳阳楼</h3>
+                <p id="poemAuthor">杜甫</p>
+              </div>
+            </div>
+            <div class="poem-note">
+              <span class="note-label">读诗 / 读文</span>
+              <p id="poemNote"></p>
+            </div>
+          </aside>
+        </div>
+
+        <div class="couplet-band reveal">
+          <p class="couplet-text">洞庭天下水<span>·</span>岳阳天下楼</p>
+          <p class="couplet-src">明 · 魏允贞《岳阳楼》</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 游览路线 -->
+    <section class="section section-alt" id="route">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="sec-index">04</span>
+          <div class="sec-title">
+            <span class="sec-kicker">游览路线 / WALK THE STORY</span>
+            <h2>半日登楼，一步一千年</h2>
+          </div>
+          <p class="sec-desc">从“巴陵胜状”入园，过瞻岳门，看五朝楼观，登主楼，再沿湖岸慢行。选一条适合你的路线。</p>
+        </div>
+
+        <div class="route-layout">
+          <div class="route-map-wrap reveal">
+            <div class="route-map-head">
+              <div>
+                <span class="mini-kicker">景区示意路线</span>
+                <h3>岳阳楼景区 · 步行导览图</h3>
+              </div>
+              <div class="map-legend"><span><i class="lg-dot"></i>路线点位</span><span><i class="lg-line"></i>步行路径</span></div>
+            </div>
+            <div class="route-map" id="routeMap">
+              <svg viewBox="0 0 800 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <linearGradient id="mapLand" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#0d2c31" />
+                    <stop offset="1" stop-color="#082027" />
+                  </linearGradient>
+                  <linearGradient id="mapLake" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#0a2a35" />
+                    <stop offset="1" stop-color="#061a22" />
+                  </linearGradient>
+                  <linearGradient id="routeGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#f7d79b" />
+                    <stop offset=".55" stop-color="#e7b96f" />
+                    <stop offset="1" stop-color="#43e0a8" />
+                  </linearGradient>
+                  <pattern id="mapGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <path d="M40 0H0V40" fill="none" stroke="rgba(160,214,204,.06)" stroke-width="1" />
+                  </pattern>
+                  <filter id="routeGlow" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur stdDeviation="6" result="blur" />
+                    <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+                  </filter>
+                </defs>
+
+                <rect width="800" height="560" fill="url(#mapLake)" />
+                <path d="M0,0 H610 C596,96 560,168 574,250 C590,340 530,404 502,462 C486,496 470,530 458,560 H0 Z" fill="url(#mapLand)" />
+                <path d="M0,0 H610 C596,96 560,168 574,250 C590,340 530,404 502,462 C486,496 470,530 458,560" fill="none" stroke="rgba(231,185,111,.28)" stroke-width="1.5" />
+                <rect width="800" height="560" fill="url(#mapGrid)" />
+
+                <!-- 湖水纹 -->
+                <g fill="none" stroke="rgba(99,211,239,.14)" stroke-width="1.2" stroke-linecap="round">
+                  <path d="M626,92 q22,-12 44,0 t44,0 t44,0" />
+                  <path d="M590,138 q22,-12 44,0 t44,0 t44,0" />
+                  <path d="M652,196 q22,-12 44,0 t44,0" />
+                  <path d="M604,318 q22,-12 44,0 t44,0 t44,0" />
+                  <path d="M560,376 q22,-12 44,0 t44,0" />
+                  <path d="M548,510 q22,-12 44,0 t44,0 t44,0" />
+                  <path d="M488,458 q22,-12 44,0 t44,0" />
+                  <path d="M664,432 q22,-12 44,0 t44,0" />
+                </g>
+
+                <!-- 古城墙与街区 -->
+                <path d="M34,118 C190,96 360,108 548,154" fill="none" stroke="rgba(231,185,111,.2)" stroke-width="7" stroke-dasharray="2 8" stroke-linecap="round" />
+                <g fill="rgba(231,185,111,.08)" stroke="rgba(231,185,111,.16)" stroke-width="1">
+                  <rect x="60" y="420" width="58" height="34" rx="4" />
+                  <rect x="132" y="430" width="46" height="26" rx="4" />
+                  <rect x="92" y="478" width="76" height="30" rx="4" />
+                  <rect x="300" y="116" width="52" height="30" rx="4" />
+                  <rect x="368" y="96" width="42" height="26" rx="4" />
+                  <rect x="330" y="334" width="64" height="36" rx="4" />
+                  <rect x="420" y="356" width="46" height="30" rx="4" />
+                </g>
+
+                <!-- 树木 -->
+                <g fill="rgba(67,224,168,.14)" stroke="rgba(67,224,168,.3)" stroke-width="1">
+                  <circle cx="212" cy="206" r="17" /><circle cx="238" cy="220" r="12" /><circle cx="190" cy="228" r="11" />
+                  <circle cx="336" cy="246" r="15" /><circle cx="360" cy="258" r="10" />
+                  <circle cx="470" cy="202" r="14" /><circle cx="492" cy="214" r="10" />
+                  <circle cx="268" cy="456" r="15" /><circle cx="294" cy="468" r="10" />
+                </g>
+
+                <!-- 地图标注 -->
+                <g font-family="'Noto Serif SC','Songti SC',serif" fill="rgba(243,236,221,.34)">
+                  <text x="610" y="292" font-size="34" letter-spacing="8" writing-mode="tb">洞庭湖</text>
+                  <text x="78" y="392" font-size="15" letter-spacing="3">汴河街</text>
+                  <text x="330" y="62" font-size="15" letter-spacing="3">岳阳楼景区</text>
+                  <text x="558" y="52" font-size="11" letter-spacing="2" fill="rgba(243,236,221,.3)">N ↑</text>
+                  <text x="24" y="540" font-size="11" letter-spacing="2" fill="rgba(243,236,221,.28)">示意路线 · 非实际比例</text>
+                </g>
+
+                <path class="route-path-base" id="routePathBase" d="" />
+                <path class="route-path-dash" id="routePathDash" d="" />
+                <path class="route-path" id="routePath" d="" filter="url(#routeGlow)" />
+              </svg>
+              <div class="route-markers" id="routeMarkers"></div>
+            </div>
+            <p class="route-map-note">地图为文化导览示意，点位与路径仅作游览顺序参考，实际以景区当日开放与现场导览为准。</p>
+          </div>
+
+          <div class="route-panel reveal">
+            <div class="mode-tabs" id="modeTabs" role="tablist" aria-label="选择游览方案"></div>
+            <div class="route-stats">
+              <div><b id="routeTime">约 90 分钟</b><span>预计时长</span></div>
+              <div><b id="routeDistance">约 1.2 公里</b><span>步行距离</span></div>
+              <div><b id="routeCount">4 站</b><span>途经点位</span></div>
+            </div>
+            <div class="route-stops" id="routeStops" aria-label="路线点位列表"></div>
+            <div class="route-detail" id="routeDetail" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="visit-strip reveal">
+          <div><span>地址</span><b>湖南省岳阳市岳阳楼区洞庭北路</b></div>
+          <div><span>建议时长</span><b>2—3 小时，慢读慢看</b></div>
+          <div><span>最佳时段</span><b>清晨入园，傍晚看洞庭南路灯火</b></div>
+          <div><span>温馨提示</span><b>开放时间以景区当日公告为准</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 洞庭南路巨变 -->
+    <section class="section" id="dongting-south">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="sec-index">05</span>
+          <div class="sec-title">
+            <span class="sec-kicker">洞庭南路巨变 / OLD STREET, NEW LIFE</span>
+            <h2>一条老街，重新亮起灯火</h2>
+          </div>
+          <p class="sec-desc">从破败杂乱的老巷，到集文化、商业、夜游于一体的文旅长廊。2025 年 5 月，洞庭南路随岳阳楼历史文化保护利用示范片区开街；在“守护好一江碧水”的嘱托下，老城治理、生态护水与街区更新同频，老岳阳的记忆在这里重新被点亮。</p>
+        </div>
+
+        <blockquote class="quote-banner reveal">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <div class="quote-body">
+            <span class="quote-kicker">殷殷嘱托 · 一江碧水 / A PLEDGE FOR THE LAKE</span>
+            <p class="quote-text">守护好一江碧水</p>
+            <p class="quote-sub">“绝不容许长江生态环境在我们这一代人手上继续恶化下去，一定要给子孙后代留下一条清洁美丽的万里长江。”</p>
+            <p class="quote-src">—— 2018 年 4 月 25 日，习近平总书记在湖南岳阳考察洞庭湖生态环境时指出</p>
+            <p class="quote-note">从长江经济带“共抓大保护、不搞大开发”，到洞庭湖畔的深情嘱托，生态优先、绿色发展成为岳阳的鲜明底色。洞庭南路的治理与更新，也把护水、亲水、兴水写进老街的肌理：补齐管网与排水，修旧如旧留住老城记忆，让街巷烟火与一湖碧水彼此映照。</p>
+          </div>
+          <span class="quote-seal" aria-hidden="true">一江碧水</span>
+          <svg class="quote-waves" viewBox="0 0 640 140" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 86 C80 56 160 116 240 86 S400 56 480 86 S600 56 640 86" />
+            <path d="M0 112 C80 82 160 142 240 112 S400 82 480 112 S600 82 640 112" />
+          </svg>
+        </blockquote>
+
+        <div class="street-layout">
+          <div class="street-visual reveal">
+            <div class="street-scene">
+              <svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="洞庭南路老街新生示意插画：慈氏塔、传统屋檐、灯笼与观光小火车">
+                <defs>
+                  <linearGradient id="stSky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#143d43" />
+                    <stop offset=".55" stop-color="#0a252c" />
+                    <stop offset="1" stop-color="#06171c" />
+                  </linearGradient>
+                  <linearGradient id="stWall" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#12353b" />
+                    <stop offset="1" stop-color="#081e24" />
+                  </linearGradient>
+                  <linearGradient id="stRoof" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#1d4d4f" />
+                    <stop offset="1" stop-color="#0a2329" />
+                  </linearGradient>
+                  <linearGradient id="stWin" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#ffe5b0" />
+                    <stop offset="1" stop-color="#e7b96f" />
+                  </linearGradient>
+                  <radialGradient id="stMoon">
+                    <stop offset="0" stop-color="#f7d79b" stop-opacity=".5" />
+                    <stop offset="1" stop-color="#f7d79b" stop-opacity="0" />
+                  </radialGradient>
+                  <radialGradient id="stLamp">
+                    <stop offset="0" stop-color="#ffd58a" stop-opacity=".75" />
+                    <stop offset="1" stop-color="#ffd58a" stop-opacity="0" />
+                  </radialGradient>
+                  <filter id="stBlur" x="-50%" y="-50%" width="200%" height="200%">
+                    <feGaussianBlur stdDeviation="5" />
+                  </filter>
+                </defs>
+
+                <rect width="640" height="420" fill="url(#stSky)" />
+                <circle cx="520" cy="70" r="92" fill="url(#stMoon)" />
+                <circle cx="520" cy="70" r="30" fill="#f7d79b" opacity=".92" />
+                <circle cx="531" cy="61" r="26" fill="#0d2a31" opacity=".18" />
+
+                <!-- 远景：慈氏塔 -->
+                <g stroke="#e7b96f" stroke-opacity=".42" fill="#0b262c" stroke-width="1">
+                  <path d="M516 268 h34 v-22 h-34 z" />
+                  <path d="M506 246 Q533 238 560 246 L 551 236 L 515 236 Z" />
+                  <path d="M520 236 v-14 h26 v14 z" />
+                  <path d="M512 222 Q533 215 554 222 L 547 213 L 519 213 Z" />
+                  <path d="M524 213 v-13 h18 v13 z" />
+                  <path d="M517 200 Q533 194 549 200 L 544 192 L 522 192 Z" />
+                  <path d="M527 192 v-10 h12 v10 z" />
+                  <path d="M521 182 Q533 177 545 182 L 540 176 L 526 176 Z" />
+                  <path d="M533 176 V 158" />
+                  <circle cx="533" cy="156" r="3" fill="#f7d79b" stroke="none" />
+                </g>
+
+                <!-- 远处湖面与岸线 -->
+                <path d="M0 276 Q 120 250 240 268 T 480 264 T 640 272 L 640 420 L 0 420 Z" fill="#082027" />
+                <g fill="none" stroke="rgba(99,211,239,.14)" stroke-width="1.2" stroke-linecap="round">
+                  <path d="M70 300 q20 -10 40 0 t40 0" />
+                  <path d="M420 286 q20 -10 40 0 t40 0" />
+                  <path d="M500 304 q20 -10 40 0 t40 0" />
+                </g>
+
+                <!-- 中景建筑 -->
+                <g>
+                  <rect x="214" y="204" width="162" height="166" fill="#0a252b" stroke="rgba(231,185,111,.18)" />
+                  <path d="M198 212 Q 295 168 392 204 L 378 224 L 212 228 Z" fill="url(#stRoof)" stroke="rgba(231,185,111,.34)" />
+                  <path d="M218 208 Q 295 182 372 204" fill="none" stroke="rgba(231,185,111,.22)" />
+                  <rect x="236" y="242" width="42" height="54" rx="2" fill="url(#stWin)" opacity=".82" />
+                  <rect x="314" y="242" width="42" height="54" rx="2" fill="url(#stWin)" opacity=".74" />
+                  <path d="M257 242 v54 M236 269 h42 M335 242 v54 M314 269 h42" stroke="rgba(6,21,26,.55)" stroke-width="1.5" />
+                  <rect x="272" y="302" width="46" height="68" rx="2" fill="#071a20" stroke="rgba(231,185,111,.34)" />
+                  <path d="M295 302 v68" stroke="rgba(231,185,111,.22)" />
+                  <rect x="258" y="222" width="74" height="20" rx="2" fill="#071a20" stroke="rgba(231,185,111,.42)" />
+                  <text x="295" y="236" text-anchor="middle" font-size="11" letter-spacing="2" fill="#f7d79b" font-family="'Noto Serif SC','Songti SC',serif">洞庭南路</text>
+                </g>
+
+                <!-- 左前景：街河口 -->
+                <g>
+                  <rect x="20" y="252" width="200" height="124" fill="url(#stWall)" stroke="rgba(231,185,111,.18)" />
+                  <path d="M4 256 Q 70 212 230 246 L 218 266 L 20 270 Z" fill="url(#stRoof)" stroke="rgba(231,185,111,.38)" />
+                  <path d="M28 252 Q 96 226 214 248" fill="none" stroke="rgba(231,185,111,.24)" />
+                  <rect x="42" y="292" width="40" height="48" rx="2" fill="url(#stWin)" opacity=".85" />
+                  <rect x="102" y="292" width="40" height="48" rx="2" fill="url(#stWin)" opacity=".78" />
+                  <path d="M62 292 v48 M42 316 h40 M122 292 v48 M102 316 h40" stroke="rgba(6,21,26,.55)" stroke-width="1.5" />
+                  <rect x="162" y="304" width="36" height="72" rx="2" fill="#071a20" stroke="rgba(231,185,111,.34)" />
+                  <path d="M180 304 v72" stroke="rgba(231,185,111,.22)" />
+                  <rect x="72" y="268" width="82" height="20" rx="2" fill="#071a20" stroke="rgba(231,185,111,.42)" />
+                  <text x="113" y="282" text-anchor="middle" font-size="11" letter-spacing="2" fill="#f7d79b" font-family="'Noto Serif SC','Songti SC',serif">街河口</text>
+                </g>
+
+                <!-- 右前景：春风街 -->
+                <g>
+                  <rect x="420" y="242" width="196" height="134" fill="url(#stWall)" stroke="rgba(231,185,111,.18)" />
+                  <path d="M404 246 Q 515 200 632 238 L 618 258 L 420 262 Z" fill="url(#stRoof)" stroke="rgba(231,185,111,.38)" />
+                  <path d="M430 242 Q 518 214 610 240" fill="none" stroke="rgba(231,185,111,.24)" />
+                  <rect x="440" y="292" width="76" height="52" rx="2" fill="url(#stWin)" opacity=".8" />
+                  <rect x="532" y="292" width="52" height="52" rx="2" fill="url(#stWin)" opacity=".7" />
+                  <path d="M478 292 v52 M440 318 h76 M558 292 v52 M532 318 h52" stroke="rgba(6,21,26,.55)" stroke-width="1.5" />
+                  <rect x="492" y="266" width="74" height="20" rx="2" fill="#071a20" stroke="rgba(231,185,111,.42)" />
+                  <text x="529" y="280" text-anchor="middle" font-size="11" letter-spacing="2" fill="#f7d79b" font-family="'Noto Serif SC','Songti SC',serif">春风街</text>
+                  <path d="M432 286 h96 l-8 10 h-80 z" fill="rgba(199,82,60,.55)" />
+                </g>
+
+                <!-- 灯笼串 -->
+                <path d="M18 262 Q 150 304 300 258 Q 450 296 626 250" fill="none" stroke="rgba(231,185,111,.34)" stroke-width="1" />
+                <g class="street-lanterns">
+                  <circle cx="70" cy="282" r="16" fill="url(#stLamp)" opacity=".5" />
+                  <circle cx="70" cy="282" r="4.5" fill="#f7d79b" />
+                  <circle cx="142" cy="288" r="16" fill="url(#stLamp)" opacity=".45" />
+                  <circle cx="142" cy="288" r="4.5" fill="#f7d79b" />
+                  <circle cx="214" cy="274" r="16" fill="url(#stLamp)" opacity=".5" />
+                  <circle cx="214" cy="274" r="4.5" fill="#f7d79b" />
+                  <circle cx="286" cy="260" r="16" fill="url(#stLamp)" opacity=".45" />
+                  <circle cx="286" cy="260" r="4.5" fill="#f7d79b" />
+                  <circle cx="358" cy="274" r="16" fill="url(#stLamp)" opacity=".5" />
+                  <circle cx="358" cy="274" r="4.5" fill="#f7d79b" />
+                  <circle cx="430" cy="284" r="16" fill="url(#stLamp)" opacity=".45" />
+                  <circle cx="430" cy="284" r="4.5" fill="#f7d79b" />
+                  <circle cx="502" cy="280" r="16" fill="url(#stLamp)" opacity=".5" />
+                  <circle cx="502" cy="280" r="4.5" fill="#f7d79b" />
+                  <circle cx="574" cy="264" r="16" fill="url(#stLamp)" opacity=".45" />
+                  <circle cx="574" cy="264" r="4.5" fill="#f7d79b" />
+                </g>
+
+                <!-- 街面与行人 -->
+                <path d="M0 372 H640 V420 H0 Z" fill="#06171c" />
+                <path d="M0 372 H640" stroke="rgba(231,185,111,.2)" />
+                <g fill="none" stroke="rgba(160,214,204,.12)" stroke-width="1">
+                  <path d="M30 398 H610" />
+                  <path d="M90 386 H560" />
+                </g>
+                <g fill="#041216" opacity=".92">
+                  <circle cx="258" cy="340" r="7" /><path d="M251 348 q7 -4 14 0 l3 24 h-20 z" />
+                  <circle cx="282" cy="346" r="6" /><path d="M276 353 q6 -3 12 0 l2 20 h-16 z" />
+                  <circle cx="474" cy="342" r="7" /><path d="M467 350 q7 -4 14 0 l3 23 h-20 z" />
+                </g>
+
+                <!-- 观光小火车 -->
+                <g>
+                  <path d="M366 390 H590" stroke="rgba(231,185,111,.32)" stroke-width="2" stroke-dasharray="8 5" />
+                  <rect x="402" y="368" width="132" height="26" rx="7" fill="#0c2a30" stroke="rgba(231,185,111,.5)" />
+                  <rect x="412" y="374" width="24" height="12" rx="2" fill="rgba(67,224,168,.55)" />
+                  <rect x="444" y="374" width="24" height="12" rx="2" fill="rgba(67,224,168,.55)" />
+                  <rect x="476" y="374" width="24" height="12" rx="2" fill="rgba(231,185,111,.65)" />
+                  <circle cx="430" cy="396" r="5" fill="#06171c" stroke="rgba(231,185,111,.55)" />
+                  <circle cx="506" cy="396" r="5" fill="#06171c" stroke="rgba(231,185,111,.55)" />
+                  <circle cx="402" cy="382" r="8" fill="url(#stLamp)" opacity=".7" />
+                  <circle cx="402" cy="382" r="2.5" fill="#ffe5b0" />
+                </g>
+              </svg>
+
+              <div class="street-tags" aria-hidden="true">
+                <span>慈氏塔</span>
+                <span>街河口</span>
+                <span>春风街</span>
+                <span>老火车站</span>
+              </div>
+              <div class="street-overlay">
+                <span class="mini-kicker">2025 · 街区开街</span>
+                <h3>老城，重新成为<br />可以漫步的风景</h3>
+                <p>从岳阳楼向南，走到洞庭南路，把千年文脉逛成一条可以慢慢走的街。</p>
+              </div>
+            </div>
+
+            <div class="street-compare">
+              <div class="compare-row before">
+                <span>改造前</span>
+                <p>房屋老旧、管线杂乱、逢雨易涝，年轻人渐渐搬离，老街一度沉寂。</p>
+              </div>
+              <div class="compare-row after">
+                <span>改造后</span>
+                <p>修旧如旧留住肌理，补齐管网与排水；文创、非遗、咖啡与夜游陆续进驻，老城烟火与一湖碧水相映。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="street-panel reveal">
+            <div class="street-stats">
+              <div><b><span class="num" data-count="3.19" data-dec="2">0</span><small>km²</small></b><span>示范片区规划总面积</span></div>
+              <div><b><span class="num" data-count="59" data-dec="0">0</span><small>栋</small></b><span>历史建筑修缮</span></div>
+              <div><b><span class="num" data-count="118" data-dec="0">0</span><small>栋</small></b><span>传统风貌建筑修缮</span></div>
+              <div><b><span class="num" data-count="73" data-dec="0">0</span><small>家</small></b><span>文创、非遗、演艺等业态</span></div>
+              <div><b><span class="num" data-count="455" data-dec="0">0</span><small>万人次</small></b><span>开街以来接待游客</span></div>
+              <div><b><span class="num" data-count="3.03" data-dec="2">0</span><small>亿元</small></b><span>开街以来营收</span></div>
+            </div>
+            <p class="street-stat-note">数据据岳阳市政府、湖南省政府门户网站及公开报道整理；游客与营收为 2025 年 5 月底开街至 2025 年 11 月统计。</p>
+
+            <ol class="street-story">
+              <li>
+                <span class="story-num">01</span>
+                <div>
+                  <h3>修旧如旧，留住老城肌理</h3>
+                  <p>59 栋历史建筑、118 栋传统风貌建筑修缮一新。红船巷、游击巷等老巷保留青石板与老味道；外墙木板、瓦片尽量保留原貌，内部用现代钢材加固，既守住“面子”，也筑牢“里子”。</p>
+                </div>
+              </li>
+              <li>
+                <span class="story-num">02</span>
+                <div>
+                  <h3>从“渔码头”到“潮码头”</h3>
+                  <p>街河口渔市由旧仓库改造，春风街由四合院变成可以喝咖啡、看展的文化空间；老渔具店与渔文化展览仍在。始建于 1917 年的老岳阳车站按原貌复原，观光小火车载着游客重新穿过老街。</p>
+                </div>
+              </li>
+              <li>
+                <span class="story-num">03</span>
+                <div>
+                  <h3>从“路过”到“停留”</h3>
+                  <p>2025 年 5 月 24 日，岳阳楼历史文化保护利用示范片区开街。岳阳楼、汴河街、巴陵广场与洞庭南路串联成轴，岳阳港工业遗址公园、沿江环湖生态旅游廊道和慈氏塔点缀成面，再现巴陵盛状。</p>
+                </div>
+              </li>
+              <li>
+                <span class="story-num">04</span>
+                <div>
+                  <h3>守护一江碧水，老城与湖共生</h3>
+                  <p>“守护好一江碧水”的嘱托，落在洞庭南路更新的细处：补齐管网与排水、提升沿湖环境，把生态优先、绿色发展写进老街肌理。从街河口渔市到沿江环湖生态旅游廊道，从慈氏塔到老火车站，老城烟火与一湖碧水彼此映照。</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="thought-extension reveal">
+          <div class="thought-head">
+            <span class="mini-kicker">思想延伸 / FROM VISION TO PRACTICE</span>
+            <h3>嘱托之下，老城新生</h3>
+            <p>从一句嘱托出发，洞庭南路的治理更新，把生态优先、文化传承与文旅融合写进同一条老街。</p>
+          </div>
+          <div class="thought-grid">
+            <article class="thought-card">
+              <div class="thought-card-top">
+                <span class="thought-num">01</span>
+                <span class="thought-cat">文脉守护 / HERITAGE</span>
+              </div>
+              <blockquote class="thought-quote">“更多采用微改造这种‘绣花’功夫，注重文明传承、文化延续，让城市留下记忆，让人们记住乡愁。”</blockquote>
+              <p class="thought-src">—— 2018 年 10 月，习近平总书记在广东广州考察时指出</p>
+              <p class="thought-local">洞庭南路不大拆大建，青石板、老墙板、瓦片尽量保留原貌，让老街记忆与现代生活共存。</p>
+            </article>
+            <article class="thought-card">
+              <div class="thought-card-top">
+                <span class="thought-num">02</span>
+                <span class="thought-cat">长江文化 / YANGTZE CULTURE</span>
+              </div>
+              <blockquote class="thought-quote">“要保护好长江文物和文化遗产，深入研究长江文化内涵，推动优秀传统文化创造性转化、创新性发展。”</blockquote>
+              <p class="thought-src">—— 2020 年 11 月，习近平总书记在全面推动长江经济带发展座谈会上指出</p>
+              <p class="thought-local">岳阳依长江、临洞庭，洞庭南路把长江文化、湖湘文脉与街巷烟火串成一条可漫步的文化长廊。</p>
+            </article>
+            <article class="thought-card">
+              <div class="thought-card-top">
+                <span class="thought-num">03</span>
+                <span class="thought-cat">文旅融合 / CULTURE &amp; TOURISM</span>
+              </div>
+              <blockquote class="thought-quote">“坚持以文塑旅、以旅彰文，推进文化和旅游深度融合发展。”</blockquote>
+              <p class="thought-src">—— 党的二十大报告</p>
+              <p class="thought-local">从岳阳楼到洞庭南路，从白日登楼到夜间街区，文化成为旅游的灵魂，旅游成为传播文化的载体。</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 互动问答 -->
+    <section class="section" id="quiz">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="sec-index">06</span>
+          <div class="sec-title">
+            <span class="sec-kicker">互动问答 / TEST YOUR JOURNEY</span>
+            <h2>登楼之前，先答五问</h2>
+          </div>
+          <p class="sec-desc">从鲁肃的阅军楼，到范仲淹的忧乐；从三层盔顶，到“吴楚东南坼”。五道题，看看你读懂了多少。</p>
+        </div>
+
+        <div class="quiz-shell reveal">
+          <aside class="quiz-aside">
+            <span class="aside-kicker">五问 · 知其然</span>
+            <h3>登楼问雅</h3>
+            <div class="quiz-ring">
+              <svg viewBox="0 0 160 160" aria-hidden="true">
+                <defs>
+                  <linearGradient id="quizGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#f7d79b" />
+                    <stop offset=".55" stop-color="#e7b96f" />
+                    <stop offset="1" stop-color="#43e0a8" />
+                  </linearGradient>
+                </defs>
+                <circle class="quiz-ring-track" cx="80" cy="80" r="62" />
+                <circle class="quiz-ring-progress" id="quizRingProgress" cx="80" cy="80" r="62" transform="rotate(-90 80 80)" />
+              </svg>
+              <div class="quiz-ring-center">
+                <b id="quizRingNum">0/5</b>
+                <span id="quizAsideLabel">答题进度</span>
+              </div>
+            </div>
+            <p class="quiz-aside-score" id="quizAsideScore">已答对 0 题</p>
+            <span class="quiz-seal" aria-hidden="true">岳陽樓</span>
+            <p class="quiz-aside-note">答完五题，可得一枚登楼印记。</p>
+          </aside>
+
+          <div class="quiz-main" id="quizMain">
+            <div class="quiz-start">
+              <span class="mini-kicker">互动问答 / QUIZ</span>
+              <h3>你有多懂岳阳楼？</h3>
+              <p>五道选择题，覆盖历史、建筑与诗文。每题作答后会给出解析，答完即可看到你的登楼成绩。</p>
+              <button class="btn btn-primary" id="quizStartBtn" type="button">
+                开始答题
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="foot-brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9h18M5 9c1-3 3.5-5 7-5s6 2 7 5M7 14h10M9 14v5M15 14v5M5 20h14" />
+            </svg>
+          </span>
+          <div>
+            <p>岳陽樓 · 数字导览</p>
+            <span>洞庭天下水，岳阳天下楼</span>
+          </div>
+        </div>
+        <nav class="footer-links" aria-label="页脚导航">
+          <a href="#history">历史沿革</a>
+          <a href="#architecture">建筑特色</a>
+          <a href="#poetry">诗文文化</a>
+          <a href="#route">游览路线</a>
+          <a href="#dongting-south">洞庭南路</a>
+          <a href="#quiz">互动问答</a>
+        </nav>
+      </div>
+
+      <details class="footer-credits">
+        <summary>影像与资料说明</summary>
+        <div class="credits-body">
+          <p>主楼正面：<a href="https://commons.wikimedia.org/wiki/File:岳阳楼2026.2.jpg" target="_blank" rel="noopener noreferrer">岳阳楼2026.2.jpg</a>，作者 ScareCriterion12，CC BY-SA 4.0；侧景、藻井、雕屏、瞻岳门、入口：Huangdan2060 / Azload，Wikimedia Commons（CC0 / CC BY 3.0 / CC BY-SA 4.0）；古图：陈玉垣、庄绳武《巴陵县志》岳阳楼图（1804），公有领域。</p>
+          <p>文字内容据岳阳市人民政府、岳阳楼区人民政府、湖南省文化和旅游厅等公开资料整理；洞庭南路巨变数据与叙述据岳阳市人民政府、湖南省人民政府门户网站、湖南日报、中国新闻网等公开报道整理（2025—2026），仅用于文化科普与学习展示；游览信息以景区当日公告为准。</p>
+          <p>“守护好一江碧水”及同次考察重要论述，引自 2018 年 4 月 25 日习近平总书记在湖南岳阳考察洞庭湖生态环境时的公开报道（新华社等）；相关阐释结合洞庭南路街区治理与更新内容整理，仅用于文化科普与学习展示。</p>
+        </div>
+      </details>
+
+      <div class="footer-bottom">
+        <span>文化科普 · 岳阳楼数字导览</span>
+        <span>岳阳 · 洞庭 · 巴陵</span>
+        <span>© <span id="year">2026</span> 岳陽樓数字导览</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
