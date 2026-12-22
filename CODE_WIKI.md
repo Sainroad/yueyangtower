@@ -52,6 +52,7 @@
 
 ```text
 yueyangtower/
+├── start.bat               # 一键启动脚本：双击直接用默认浏览器打开 index.html
 ├── index.html              # 唯一页面：结构、内联 SVG、全部板块骨架（836 行）
 ├── css/
 │   └── style.css           # 全站样式：设计令牌、组件、动效、响应式（约 3945 行）
@@ -76,9 +77,10 @@ yueyangtower/
 
 因无构建步骤，任选一种方式即可运行：
 
-```powershell
-# 方式一：直接双击打开 index.html
-# 方式二：使用任意静态服务器（推荐，避免个别浏览器对本地资源的限制）
+```text
+方式一（推荐）：双击项目根目录的 start.bat，脚本会直接用系统默认浏览器打开 index.html，无需启动本地服务器。
+方式二：直接双击 index.html，用浏览器打开（file:// 协议）。
+方式三：使用任意静态服务器（适合需要 http 协议的场景）：
 cd d:\yueyangtower
 python -m http.server 8080
 # 浏览器访问 http://localhost:8080
