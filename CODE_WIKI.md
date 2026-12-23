@@ -53,9 +53,10 @@
 ```text
 yueyangtower/
 ├── start.bat               # 一键启动脚本：双击直接用默认浏览器打开 index.html
-├── index.html              # 唯一页面：结构、内联 SVG、全部板块骨架（836 行）
+├── .gitignore              # 忽略 .idea/、预览临时产物与系统临时文件
+├── index.html              # 唯一页面：结构、内联 SVG、全部板块骨架（874 行）
 ├── css/
-│   └── style.css           # 全站样式：设计令牌、组件、动效、响应式（约 3945 行）
+│   └── style.css           # 全站样式：设计令牌、组件、动效、响应式（约 3961 行）
 ├── js/
 │   └── app.js              # 全站交互与数据（975 行，单 IIFE）
 ├── assets/
@@ -151,7 +152,7 @@ sequenceDiagram
 
 关键点：
 
-- 脚本位于 `</body>` 前（`index.html:834`），并以 `DOMContentLoaded` 兜底。
+- 脚本位于 `</body>` 前（`index.html:872`），并以 `DOMContentLoaded` 兜底。
 - 加载层完全结束后才调用 `boot()`，保证所有 DOM 在初始化时已就绪，同时让首屏入场动画在 `body.is-ready` 之后触发。
 - 初始化完成后页面进入无网络请求、无定时轮询的纯事件驱动状态（除 CSS 动画与 `requestAnimationFrame` 过渡外）。
 
@@ -186,12 +187,12 @@ sequenceDiagram
 | 首屏 | `#top` | Hero | 73-150 | 主图、主副标题、行动按钮、三项统计计数 `[data-count]`、竖排题句、底部波浪 SVG |
 | 01 | `#history` | 历史沿革 | 152-217 | 左侧古图与叠加信息 `#historyEra/#historyYear/#historyTitle/#historyDesc`；右侧时间轴 `#historyList`（6 个 `button.history-item`）+ 进度线 `#historyProgress` |
 | 02 | `#architecture` | 建筑特色 | 219-278 | 主图 `tower-front.jpg` + 5 个热点 `.arch-pin[data-key]` + 藻井小卡；右侧 `#archTabs`、`#archDetail`、三项指标、引文 |
-| 03 | `#poetry` | 诗文文化 | 280-328 | `#poemTabs`；左侧诗卷 `#poemText`、`#poemFoot`；右侧木雕屏图与图注 `#poemPhotoCaption`、`#poemDynasty/#poemTitle/#poemAuthor/#poemNote`；底部楹联条 |
-| 04 | `#route` | 游览路线 | 330-450 | 左侧 SVG 导览图（`#routeMap`）与 `#routeMarkers`、三条路径 `#routePathBase/#routePathDash/#routePath`；右侧 `#modeTabs`、统计 `#routeTime/#routeDistance/#routeCount`、`#routeStops`、`#routeDetail`；底部游览信息条 |
-| 05 | `#dongting-south` | 洞庭南路巨变 | 452-737 | 顶部「守护好一江碧水」时代金句横幅 `.quote-banner`（464-478）；左侧 SVG 夜景插画、街名标签、改造前后对比；右侧 6 项统计数字 `[data-count]` 与四段故事 `ol.street-story`；底部「思想延伸」`.thought-extension`（700-735，含文脉守护 / 长江文化 / 文旅融合三张 `.thought-card`） |
-| 06 | `#quiz` | 互动问答 | 739-790 | 左侧圆环进度 `#quizRingProgress`、`#quizRingNum`、`#quizAsideLabel`、`#quizAsideScore`；右侧 `#quizMain` |
-| — | — | 页脚 `.footer` | 793-832 | 品牌、页脚导航、`details.footer-credits` 影像与资料说明（含金句出处）、动态年份 `#year` |
-| — | — | 脚本引入 | 834 | `js/app.js` |
+| 03 | `#poetry` | 诗文文化 | 281-356 | `#poemTabs`；左侧诗卷 `#poemText`、`#poemFoot`；右侧木雕屏图与图注 `#poemPhotoCaption`、`#poemDynasty/#poemTitle/#poemAuthor/#poemNote`；底部楹联条与「忧乐精神 · 习近平文化思想」双卡区 `.thought-extension--culture`（328-354） |
+| 04 | `#route` | 游览路线 | 358-478 | 左侧 SVG 导览图（`#routeMap`，380-453）与 `#routeMarkers`、三条路径 `#routePathBase/#routePathDash/#routePath`；右侧 `#modeTabs`、统计 `#routeTime/#routeDistance/#routeCount`、`#routeStops`、`#routeDetail`；底部游览信息条 |
+| 05 | `#dongting-south` | 洞庭南路巨变 | 481-774 | 顶部「守护好一江碧水」华龙码头金句横幅 `.quote-banner`（492-506）；左侧 SVG 夜景插画、街名标签、改造前后对比；右侧 6 项统计数字 `[data-count]` 与四段故事 `ol.street-story`；底部「思想延伸」`.thought-extension`（728-772，含忧乐精神 / 文脉守护 / 长江文化 / 文旅融合四张 `.thought-card`，2×2 网格） |
+| 06 | `#quiz` | 互动问答 | 777-827 | 左侧圆环进度 `#quizRingProgress`、`#quizRingNum`、`#quizAsideLabel`、`#quizAsideScore`；右侧 `#quizMain`（814-824） |
+| — | — | 页脚 `.footer` | 830-870 | 品牌、页脚导航、`details.footer-credits` 影像与资料说明（含金句及文化思想引文出处，854-862）、动态年份 `#year` |
+| — | — | 脚本引入 | 872 | `js/app.js` |
 
 ### 4.3 各板块细节
 
@@ -233,6 +234,9 @@ sequenceDiagram
 - 左侧诗卷 `.poem-scroll` 设定 `min-height:540px`，背景有巨大「詩」字水印、两侧竖线装饰与印章；`#poemText` 内逐句生成 `.poem-line`，名句加 `.is-key`，并以 `--i` 变量实现逐句入场延迟。
 - 右侧上方为 `wooden-screen.jpg`（二楼《岳阳楼记》木雕屏）与动态图注；下方是朝代标签、标题、作者与「读诗 / 读文」注释（注释含 `<strong>` 富文本）。
 - 底部 `.couplet-band` 楹联横幅：「洞庭天下水 · 岳阳天下楼」。
+- 楹联下方为「忧乐精神 · 习近平文化思想」区块 `.thought-extension.thought-extension--culture`（`index.html:328-354`），复用思想卡片样式 `.thought-grid--two` 两张卡：
+  1. **精神命脉 / CULTURAL ROOTS**：「中华优秀传统文化是中华民族的精神命脉，是涵养社会主义核心价值观的重要源泉，也是我们在世界文化激荡中站稳脚跟的坚实根基。」—— 2014 年 10 月，习近平总书记在文艺工作座谈会上指出；在地阐释：《岳阳楼记》写下「先天下之忧而忧，后天下之乐而乐」，习近平总书记多次引用这名句，千年忧乐精神是中华优秀传统文化滋养当代中国的生动写照。
+  2. **守正创新 / CREATIVE TRANSFORMATION**：「只有全面深入了解中华文明的历史，才能更有效地推动中华优秀传统文化创造性转化、创新性发展，更有力地推进中国特色社会主义文化建设，建设中华民族现代文明。」—— 2023 年 6 月 2 日，习近平总书记在文化传承发展座谈会上指出；在地阐释：习近平文化思想强调坚定文化自信、秉持开放包容、坚持守正创新，让忧乐精神走出碑刻与典籍，融入城市治理、生态守护与日常生活。
 
 #### 04 游览路线
 
@@ -249,11 +253,11 @@ sequenceDiagram
 
 该板块按「嘱托 — 实践 — 延伸」三段式组织：
 
-- **嘱托**：板块标题下首先是一块时代金句横幅 `blockquote.quote-banner`（`index.html:464-478`）：
-  - 主金句：「守护好一江碧水」（金色衬线大字 `.quote-text`）
+- **嘱托**：板块标题下首先是一块时代金句横幅 `blockquote.quote-banner`（`index.html:492-506`）：
+  - 主金句：「守护好一江碧水」（金色衬线大字 `.quote-text`），眉题 `殷殷嘱托 · 华龙码头 / A PLEDGE FOR THE LAKE`
   - 副引文：「绝不容许长江生态环境在我们这一代人手上继续恶化下去，一定要给子孙后代留下一条清洁美丽的万里长江。」
-  - 出处：`—— 2018 年 4 月 25 日，习近平总书记在湖南岳阳考察洞庭湖生态环境时指出`
-  - 阐释 `.quote-note`：从长江经济带“共抓大保护、不搞大开发”到洞庭湖畔的嘱托，连接生态优先、绿色发展以及洞庭南路补齐管网排水、修旧如旧的治理更新
+  - 出处：`—— 2018 年 4 月 25 日，习近平总书记在湖南岳阳君山华龙码头考察东洞庭湖生态环境时指出`
+  - 阐释 `.quote-note`：从君山区华龙码头「守护好一江碧水」的殷殷嘱托，到长江经济带「共抓大保护、不搞大开发」，再到洞庭湖生态环境治理，连接生态优先、绿色发展以及洞庭南路补齐管网排水、修旧如旧的治理更新
   - 视觉装饰：`“` 引号 `.quote-mark`、朱红竖排印章「一江碧水」`.quote-seal`、双层水波 SVG `.quote-waves`；整体沿用 `--gold` / `--mint` / `--cinnabar` 令牌与玻璃拟态渐变
 - 左侧 `.street-scene` 是一幅纯内联 SVG 夜景插画：慈氏塔、洞庭南路/街河口/春风街建筑、串灯、行人、观光小火车，灯笼带 `lanternPulse` 呼吸动画；左上角标签（慈氏塔 / 街河口 / 春风街 / 老火车站）与右下角叠字。
 - 下方 `.street-compare` 对比改造前 / 改造后（改造后描述补入「补齐管网与排水」「老城烟火与一湖碧水相映」）。
@@ -266,10 +270,11 @@ sequenceDiagram
   - 3.03 亿元 开街以来营收
 - 数据说明：据岳阳市政府、湖南省政府门户网站及公开报道整理；游客与营收统计区间为 2025 年 5 月底开街至 2025 年 11 月。
 - 四段故事（`.street-story`）：修旧如旧、从「渔码头」到「潮码头」、从「路过」到「停留」、新增「守护一江碧水，老城与湖共生」（补齐管网与排水、提升沿湖环境，将生态优先、绿色发展写入老街肌理，串联街河口渔市、沿江环湖生态旅游廊道、慈氏塔与老火车站）。
-- **延伸**（`index.html:700-735`，方案 B）：`.thought-extension` 由 `.thought-head`（眉题「思想延伸 / FROM VISION TO PRACTICE」、标题「嘱托之下，老城新生」、引导语）与 `.thought-grid` 三张 `.thought-card` 组成：
-  1. **文脉守护 / HERITAGE**：「更多采用微改造这种‘绣花’功夫，注重文明传承、文化延续，让城市留下记忆，让人们记住乡愁。」—— 2018 年 10 月，习近平总书记在广东广州考察时指出；在地阐释：不大拆大建，青石板、老墙板、瓦片尽量保留原貌。
-  2. **长江文化 / YANGTZE CULTURE**：「要保护好长江文物和文化遗产，深入研究长江文化内涵，推动优秀传统文化创造性转化、创新性发展。」—— 2020 年 11 月，习近平总书记在全面推动长江经济带发展座谈会上指出；在地阐释：岳阳依长江、临洞庭，串起长江文化、湖湘文脉与街巷烟火。
-  3. **文旅融合 / CULTURE & TOURISM**：「坚持以文塑旅、以旅彰文，推进文化和旅游深度融合发展。」—— 党的二十大报告；在地阐释：从岳阳楼到洞庭南路、从白日登楼到夜间街区，以文塑旅、以旅彰文。
+- **延伸**（`index.html:728-772`）：`.thought-extension` 由 `.thought-head`（眉题「思想延伸 · 习近平文化思想 / FROM VISION TO PRACTICE」、标题「忧乐精神，老城新生」、引导语）与 `.thought-grid.thought-grid--two` 四张 `.thought-card`（2×2 网格）组成：
+  1. **忧乐精神 / CULTURAL CONFIDENCE**：「文化自信是更基础、更广泛、更深厚的自信。」—— 2016 年 7 月 1 日，习近平总书记在庆祝中国共产党成立 95 周年大会上指出；在地阐释：从《岳阳楼记》的忧乐精神到新时代守护碧水、更新老城，成为岳阳人守护碧水、建设家园的文化底气。
+  2. **文脉守护 / HERITAGE**：「更多采用微改造这种‘绣花’功夫，注重文明传承、文化延续，让城市留下记忆，让人们记住乡愁。」—— 2018 年 10 月，习近平总书记在广东广州考察时指出；在地阐释：不大拆大建，青石板、老墙板、瓦片尽量保留原貌。
+  3. **长江文化 / YANGTZE CULTURE**：「要保护好长江文物和文化遗产，深入研究长江文化内涵，推动优秀传统文化创造性转化、创新性发展。」—— 2020 年 11 月，习近平总书记在全面推动长江经济带发展座谈会上指出；在地阐释：岳阳依长江、临洞庭，串起长江文化、湖湘文脉与街巷烟火。
+  4. **文旅融合 / CULTURE & TOURISM**：「坚持以文塑旅、以旅彰文，推进文化和旅游深度融合发展。」—— 党的二十大报告；在地阐释：从岳阳楼到洞庭南路、从白日登楼到夜间街区，以文塑旅、以旅彰文。
 
 #### 06 互动问答
 
@@ -643,11 +648,11 @@ if (document.readyState === 'loading') {
 | 02 建筑特色 | 1207–1591 | `.arch-layout`、`.arch-figure` 网格/扫描/遮罩、`.arch-pin` 及 `pinPulse`、`.arch-tabs`/`.arch-tab`/`.arch-detail`/`.arch-facts`、`.arch-metrics`、`.arch-caisson` |
 | 03 诗文文化 | 1593–1903 | `.poem-tabs`、`.poem-scroll`（巨型「詩」水印）、`.poem-paper`、`.poem-line` 及 `poemLineIn`（`--i` 逐句延迟）、`.poem-aside`、`.poem-note`、`.couplet-band` |
 | 04 游览路线 | 1905–2328 | `.route-layout`（1.18fr / 0.82fr）、`.route-map`、三条路径样式、`routeDash`、`.route-marker`（`.is-in`、`.is-active`、对齐变体）、`.mode-tabs`、`.route-stats`、`.route-stops`、`.route-detail`、`.visit-strip` |
-| 05 洞庭南路 | 2330–2863 | `.quote-banner`（金句横幅：`.quote-mark`、`.quote-body`、`.quote-kicker`、`.quote-text`、`.quote-sub`、`.quote-src`、`.quote-note`、`.quote-seal`、`.quote-waves`）、`.street-layout`、`.street-scene` 与 SVG 插画叠层、`.street-lanterns`（`lanternPulse`）、`.street-tags`、`.street-overlay`、`.street-compare`、`.street-stats` 六宫格、`.street-story`、`.thought-extension`（`.thought-head`、`.thought-grid`、`.thought-card`、`.thought-card-top`、`.thought-num`、`.thought-cat`、`.thought-quote`、`.thought-src`、`.thought-local`） |
-| 06 互动问答 | 2865–3235 | `.quiz-shell`（0.72fr / 1.28fr）、`.quiz-aside`、`.quiz-ring`、`.quiz-seal`、`.quiz-start`、`.quiz-options`/`.quiz-option`（正确/错误/弱化态）、`.quiz-feedback`（`feedbackIn`）、`.quiz-result` |
-| 页脚 | 3237–3376 | `.footer`、`.footer-top`、`.footer-credits`（`details`）、`.footer-bottom` |
-| 响应式 | 3378–3904 | 三档媒体查询（见 6.6）；980px 以下思想卡片改单列；760px 断点下金句横幅折叠为单列并隐藏引号/印章、缩小字号，思想卡片紧凑排版 |
-| 减少动态效果 | 3906–3945 | `prefers-reduced-motion: reduce` 全局降级 |
+| 05 洞庭南路 | 2330–2873 | `.quote-banner`（金句横幅：`.quote-mark`、`.quote-body`、`.quote-kicker`、`.quote-text`、`.quote-sub`、`.quote-src`、`.quote-note`、`.quote-seal`、`.quote-waves`）、`.street-layout`、`.street-scene` 与 SVG 插画叠层、`.street-lanterns`（`lanternPulse`）、`.street-tags`、`.street-overlay`、`.street-compare`、`.street-stats` 六宫格、`.street-story`、`.thought-extension`（同时被 03 诗文板块复用，含 `.thought-extension--culture` 修饰类）、`.thought-head`、`.thought-grid` / `.thought-grid--two`、`.thought-card`、`.thought-card-top`、`.thought-num`、`.thought-cat`、`.thought-quote`、`.thought-src`、`.thought-local` |
+| 06 互动问答 | 2875–3245 | `.quiz-shell`（0.72fr / 1.28fr）、`.quiz-aside`、`.quiz-ring`、`.quiz-seal`、`.quiz-start`、`.quiz-options`/`.quiz-option`（正确/错误/弱化态）、`.quiz-feedback`（`feedbackIn`）、`.quiz-result` |
+| 页脚 | 3247–3386 | `.footer`、`.footer-top`、`.footer-credits`（`details`）、`.footer-bottom` |
+| 响应式 | 3388–3920 | 三档媒体查询（见 6.6）；980px 以下 `.thought-grid` / `.thought-grid--two` 均改为单列；760px 断点下金句横幅折叠为单列并隐藏引号/印章、缩小字号，思想卡片紧凑排版 |
+| 减少动态效果 | 3922–3961 | `prefers-reduced-motion: reduce` 全局降级 |
 
 ### 6.5 动效（keyframes）清单
 
@@ -669,17 +674,17 @@ if (document.readyState === 'loading') {
 | `poemLineIn` | `style.css:1733` | 诗行逐句入场（配合 `--i`） |
 | `routeDash` | `style.css:2002` | 路线流动虚线偏移 |
 | `lanternPulse` | `style.css:2521` | 洞庭南路灯笼呼吸（按 `nth-child` 错峰延迟） |
-| `feedbackIn` | `style.css:3144` | 问答解析反馈浮现 |
+| `feedbackIn` | `style.css:3154` | 问答解析反馈浮现 |
 | ~~`auroraDrift`~~ | 仅引用（`style.css:65`），未定义 | `body::before` 极光漂移；当前不会实际动起来 |
 
 ### 6.6 响应式断点
 
 | 断点 | 位置 | 主要调整 |
 | --- | --- | --- |
-| `max-width: 1120px` | `style.css:3379` | `.sec-head` 改为两列（序号 + 内容，描述下移）；历史/建筑/诗文/路线/街区/问答等主布局由双列折叠为单列；历史视觉区取消 sticky 并改为 16:9；建筑图改 16:10；问答侧栏改为横向排列、圆环缩小并重排 |
-| `max-width: 980px` | `style.css:3462` | 平板/小型桌面适配（导航、网格、字号等进一步收缩）；`.thought-grid`（思想延伸三卡）改为单列 |
-| `max-width: 760px` | `style.css:3494` | 移动端：导航切换为菜单按钮 + 抽屉；大量布局单列化、字号与内边距收紧；金句横幅改为单列、隐藏引号与印章（`style.css:3787-3811`）；思想延伸区标题纵向排列、卡片收紧（`style.css:3813-3835`）；页脚底部纵向堆叠等 |
-| `prefers-reduced-motion: reduce` | `style.css:3907` | 见 6.7 |
+| `max-width: 1120px` | `style.css:3389` | `.sec-head` 改为两列（序号 + 内容，描述下移）；历史/建筑/诗文/路线/街区/问答等主布局由双列折叠为单列；历史视觉区取消 sticky 并改为 16:9；建筑图改 16:10；问答侧栏改为横向排列、圆环缩小并重排 |
+| `max-width: 980px` | `style.css:3472` | 平板/小型桌面适配（导航、网格、字号等进一步收缩）；`.thought-grid` / `.thought-grid--two`（思想延伸卡片）改为单列 |
+| `max-width: 760px` | `style.css:3505` | 移动端：导航切换为菜单按钮 + 抽屉；大量布局单列化、字号与内边距收紧；金句横幅改为单列、隐藏引号与印章（`style.css:3798-3822`）；思想延伸区标题纵向排列、卡片收紧（`style.css:3824-3851`）；页脚底部纵向堆叠等 |
+| `prefers-reduced-motion: reduce` | `style.css:3923` | 见 6.7 |
 
 ### 6.7 减弱动态效果（reduced motion）
 
@@ -748,9 +753,9 @@ if (document.readyState === 'loading') {
 - Favicon：`index.html:9`（SVG data URI，楼阁线稿）。
 - 噪点纹理：`style.css:113`（SVG data URI）。
 - 首屏波浪：`index.html:129-149`。
-- 路线示意地图：`index.html:352-425`。
-- 金句横幅水波：`index.html:474-477`。
-- 洞庭南路夜景插画：`index.html:483-629`。
+- 路线示意地图：`index.html:380-453`。
+- 金句横幅水波：`index.html:502-505`。
+- 洞庭南路夜景插画：`index.html:511-657`。
 - 品牌/加载/按钮/圆环等图标均为内联 SVG。
 
 ---
@@ -829,7 +834,7 @@ if (document.readyState === 'loading') {
 2. 在 `routeModes`（`app.js:196-200`）的对应方案 `stops` 数组中按顺序插入点位 key。
 3. 地图上的 marker 会自动为所有 `stops` 生成；仅当前方案内的点位带 `.is-in` 并可点击、显示序号。
 4. 如新增方案，在 `routeModes` 追加 `{ id, name, short, time, distance, stops }` 即可，tab 与统计自动生成。
-5. 路线路径由 `buildPath()` 自动平滑连线；如需调整坐标与地图标注位置对应，需对照 `index.html:352-425` 的 SVG 视口（800×560）。
+5. 路线路径由 `buildPath()` 自动平滑连线；如需调整坐标与地图标注位置对应，需对照 `index.html:380-453` 的 SVG 视口（800×560）。
 
 ### 10.5 新增/修改问答题目
 
@@ -839,7 +844,7 @@ if (document.readyState === 'loading') {
    - `answer`（正确项下标，0–3）
    - `explain`（解析）
 2. 题目总数自动取 `quizData.length`：进度 `n/总数`、圆环比例、开始页文案中的「五道选择题」、成绩番位判断目前是**硬编码 5 题**的，需要注意：
-   - `index.html:746` 标题「登楼之前，先答五问」、`index.html:781`「五道选择题」、`index.html:753/772/768` 等静态文案需手动同步；
+   - `index.html:783` 标题「登楼之前，先答五问」、`index.html:818`「五道选择题」、`index.html:790/809/805` 等静态文案需手动同步；
    - `finishQuiz()` 中的分档逻辑 `score === total` / `4` / `3` 假设 `total = 5`，若改题量需同步调整。
 3. 选项数多于/少于 4 时，`'ABCD'[index]` 仅覆盖前 4 个（超出会得到 `undefined`），如需更多选项请扩展字母表。
 
@@ -855,12 +860,13 @@ if (document.readyState === 'loading') {
 
 ### 10.8 修改洞庭南路与时代金句内容
 
-- **金句横幅**：直接编辑 `index.html:464-478` 的 `blockquote.quote-banner`，包括主金句 `.quote-text`、副引文 `.quote-sub`、出处 `.quote-src`、阐释 `.quote-note` 与印章文字 `.quote-seal`；版式样式在 `css/style.css:2343-2473`。
-- **街区故事与改造对比**：`index.html:644-696`（`.street-compare` 与 4 条 `.street-story` 列表）；新增故事按 `<li><span class="story-num">05</span>...</li>` 结构追加即可，样式自动生效。
-- **思想延伸三卡**：`index.html:700-735`（`.thought-extension`），每张 `.thought-card` 含 `.thought-num`、`.thought-cat`、`.thought-quote`、`.thought-src`、`.thought-local`；样式在 `css/style.css:2743-2863`。增删卡片数量时，`.thought-grid` 桌面端默认三列，可在 CSS 中调整列数；980px 以下自动单列。
-- **统计数字**：改 `index.html:658-663` 的 `data-count` / `data-dec` 与说明文案，数字滚动由 `setupObservers()` 自动接管。
-- **出处与资料说明**：若调整引文或数据来源，同步更新页脚 `details.footer-credits`（`index.html:817-824`）。
-- 涉及领导人论述与公开数据时，请保持权威公开报道的原文表述与出处标注，避免改写原意或补充未经证实的数据。
+- **金句横幅**：直接编辑 `index.html:492-506` 的 `blockquote.quote-banner`，包括主金句 `.quote-text`、副引文 `.quote-sub`、出处 `.quote-src`、阐释 `.quote-note` 与印章文字 `.quote-seal`；版式样式在 `css/style.css:2343-2473`。引文语境为华龙码头与洞庭湖生态治理，勿写成岳阳楼内发生。
+- **街区故事与改造对比**：`index.html:672-724`（`.street-compare` 与 4 条 `.street-story` 列表）；新增故事按 `<li><span class="story-num">05</span>...</li>` 结构追加即可，样式自动生效。
+- **诗文板块「忧乐精神 · 习近平文化思想」双卡**：`index.html:328-354`（`.thought-extension.thought-extension--culture`），两张卡为「精神命脉」「守正创新」，复用思想卡片样式（`css/style.css:2743-2873`）。
+- **洞庭南路「思想延伸」四卡**：`index.html:728-772`（`.thought-extension`），每张 `.thought-card` 含 `.thought-num`、`.thought-cat`、`.thought-quote`、`.thought-src`、`.thought-local`；样式在 `css/style.css:2743-2873`。桌面端使用 `.thought-grid--two` 2×2 网格；若改回三张卡可去掉 `thought-grid--two` 类使用默认三列；980px 以下自动单列。
+- **统计数字**：改 `index.html:686-691` 的 `data-count` / `data-dec` 与说明文案，数字滚动由 `setupObservers()` 自动接管。
+- **出处与资料说明**：若调整引文或数据来源，同步更新页脚 `details.footer-credits`（`index.html:854-862`）。
+- 涉及领导人论述与公开数据时，请保持权威公开报道的原文表述与出处标注，避免改写原意或补充未经证实的数据；注意区分「守护好一江碧水」的生态治理语境与《岳阳楼记》忧乐精神的文化语境。
 
 ---
 
@@ -878,7 +884,7 @@ if (document.readyState === 'loading') {
    - `index.html` 中 `#archTabs`、`#archDetail`、`#poemTabs`、`#poemText`、`#poemFoot`、`#poemNote`、`#routeMarkers`、`#modeTabs`、`#routeStops`、`#routeDetail` 均为空容器，由 JS 在启动时渲染；禁用 JS 时，尽管 `noscript` 样式让页面可读，这些区块会缺少内容（诗文右侧静态标题会保留默认杜甫，但 tabs/正文/路线/问答无完整交互）。
 
 4. **重复的初始静态内容**
-   - 互动问答的 `#quizMain` 在 HTML 中已有静态开始页（`index.html:777-787`），而 `setupQuiz()` 末尾 `renderStart()` 会重绘同一内容；两处文案需保持一致。
+   - 互动问答的 `#quizMain` 在 HTML 中已有静态开始页（`index.html:814-824`），而 `setupQuiz()` 末尾 `renderStart()` 会重绘同一内容；两处文案需保持一致。
    - 诗文右侧aside 在 HTML 中预置了杜甫《登岳阳楼》的默认文本，启动后由 `render(0)` 覆盖。
 
 5. **问答题量耦合**
@@ -898,7 +904,7 @@ if (document.readyState === 'loading') {
    - 8 张 JPG 原图合计约 5.5 MB，其中 `zhanyue-gate.jpg`（约 985 KB）、`tower-side.jpg`（约 942 KB）、`ancient-1804.jpg`（约 918 KB）较大；页面已通过懒加载缓解首屏压力，但移动端流量仍可优化（压缩、WebP、`srcset`）。
 
 10. **无工程化设施**
-    - 无 `package.json`、无版本控制配置、无测试、无 Lint/格式化配置、无构建产物；修改即生效，但也缺少自动化回归校验。
+    - 无 `package.json`、无测试、无 Lint/格式化配置、无构建产物；已有 Git 仓库与 `.gitignore`（忽略 `.idea/` 与预览临时产物）；修改即生效，但也缺少自动化回归校验。
 
 11. **加载层残留节点**
     - `runLoader()` 完成后 `.loader` 通过 `is-hidden` 隐藏并设置 `aria-hidden="true"`，节点仍保留在 DOM 中（`visibility:hidden; pointer-events:none`），不影响交互。
@@ -916,7 +922,7 @@ if (document.readyState === 'loading') {
 | 页面标题 / SEO 描述 / 主题色 | `index.html:6-9` |
 | 加载层文案与阶段 | `js/app.js:274-279`、`index.html:30` |
 | 加载时长 | `js/app.js:273` |
-| 导航项与页脚导航 | `index.html:45-53`、`62-69`、`807-814` |
+| 导航项与页脚导航 | `index.html:45-53`、`62-69`、`845-852` |
 | Hero 标题、副标题、简介、统计数 | `index.html:84-121`、`101-114` |
 | 历史节点详细内容 | `js/app.js:9-46` + `index.html:184-213`（两处同步） |
 | 建筑细部内容 | `js/app.js:48-94` |
@@ -925,18 +931,19 @@ if (document.readyState === 'loading') {
 | 诗文与赏析 | `js/app.js:96-137` |
 | 路线点位与坐标 | `js/app.js:139-194` |
 | 路线方案与顺序 | `js/app.js:196-200` |
-| 路线地图底图与地名 | `index.html:352-425` |
-| 「守护好一江碧水」金句横幅 | `index.html:464-478`，样式 `css/style.css:2343-2473` |
-| 思想延伸三卡（文脉守护 / 长江文化 / 文旅融合） | `index.html:700-735`，样式 `css/style.css:2743-2863` |
-| 洞庭南路改造对比与故事 | `index.html:644-696` |
-| 洞庭南路统计数字 | `index.html:658-663` |
-| 洞庭南路插画 | `index.html:483-629` |
+| 路线地图底图与地名 | `index.html:380-453` |
+| 「守护好一江碧水」华龙码头金句横幅 | `index.html:492-506`，样式 `css/style.css:2343-2473` |
+| 诗文板块「忧乐精神 · 习近平文化思想」双卡 | `index.html:328-354`，样式 `css/style.css:2743-2873` |
+| 洞庭南路「思想延伸」四卡（忧乐精神 / 文脉守护 / 长江文化 / 文旅融合） | `index.html:728-772`，样式 `css/style.css:2743-2873` |
+| 洞庭南路改造对比与故事 | `index.html:672-724` |
+| 洞庭南路统计数字 | `index.html:686-691` |
+| 洞庭南路插画 | `index.html:511-657` |
 | 问答题目/答案/解析 | `js/app.js:202-238` |
 | 问答成绩文案与分档 | `js/app.js:836-847` |
 | 配色/字体/圆角/缓动 | `css/style.css:1-23`（`:root`），并注意内联 SVG 与 rgba 硬编码 |
-| 响应式断点 | `css/style.css:3378-3904` |
-| 减弱动效策略 | `css/style.css:3906-3945` + `js/app.js:6/248/567/709` |
-| 图片版权与资料说明（含金句出处） | `index.html:817-824` |
+| 响应式断点 | `css/style.css:3388-3920` |
+| 减弱动效策略 | `css/style.css:3922-3961` + `js/app.js:6/248/567/709` |
+| 图片版权与资料说明（含金句及文化思想引文出处） | `index.html:854-862` |
 | 页脚年份 | 自动取当前年份（`js/app.js:954-955`） |
 
 ---
