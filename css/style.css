@@ -3970,3 +3970,32 @@ body.is-ready .hero-bottom { animation: heroUp 0.9s 0.7s var(--ease) both; }
     transform: translate3d(1.5%, 1%, 0) scale(1.03);
   }
 }
+
+/* 交互引导标语：提示各板块可点击的控件及内容联动 */
+.interact-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 10px;
+  padding: 6px 11px;
+  border: 1px solid rgba(231, 185, 111, 0.22);
+  border-radius: 12px;
+  background: rgba(231, 185, 111, 0.06);
+  font-size: 11px;
+  line-height: 1.65;
+  letter-spacing: 0.03em;
+  color: var(--gold-bright);
+}
+
+.interact-hint i {
+  flex: none;
+  width: 5px;
+  height: 5px;
+  margin-top: 0.6em;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 8px rgba(67, 224, 168, 0.8);
+  animation: tagPulse 2.4s ease-in-out infinite;
+}

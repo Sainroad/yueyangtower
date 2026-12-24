@@ -56,7 +56,7 @@ yueyangtower/
 ├── .gitignore              # 忽略 .idea/、预览临时产物与系统临时文件
 ├── index.html              # 唯一页面：结构、内联 SVG、全部板块骨架（874 行）
 ├── css/
-│   └── style.css           # 全站样式：设计令牌、组件、动效、响应式（约 3972 行）
+│   └── style.css           # 全站样式：设计令牌、组件、动效、响应式（约 4001 行）
 ├── js/
 │   └── app.js              # 全站交互与数据（975 行，单 IIFE）
 ├── assets/
@@ -635,6 +635,7 @@ if (document.readyState === 'loading') {
 | `.reveal` / `.reveal.in` | 默认透明下移 26px，进入视口后归位（0.85s） |
 | `.btn`、`.btn-primary`、`.btn-ghost` | 胶囊按钮，主按钮带流光 `btnFlow` 动效 |
 | `.num` | 配 `font-variant-numeric: tabular-nums` 的计数数字样式 |
+| `.interact-hint` | 嵌在 `.sec-desc` 内的交互引导标语：金色描边小胶囊 + 薄荷绿呼吸圆点（复用 `tagPulse`），提示各板块可点击的控件及内容联动 |
 
 ### 6.4 模块样式映射
 
@@ -654,6 +655,7 @@ if (document.readyState === 'loading') {
 | 页脚 | 3247–3386 | `.footer`、`.footer-top`、`.footer-credits`（`details`）、`.footer-bottom` |
 | 响应式 | 3388–3920 | 三档媒体查询（见 6.6）；980px 以下 `.thought-grid` / `.thought-grid--two` 均改为单列；760px 断点下金句横幅折叠为单列并隐藏引号/印章、缩小字号，思想卡片紧凑排版 |
 | 减少动态效果 | 3922–3961 | `prefers-reduced-motion: reduce` 全局降级 |
+| 交互引导提示 | 3974–4001 | `.interact-hint` 胶囊标语与 `.interact-hint i` 呼吸圆点（位于样式表末尾，不改变前面区段行号） |
 
 ### 6.5 动效（keyframes）清单
 
@@ -715,6 +717,7 @@ if (document.readyState === 'loading') {
 | 桌面导航激活 | 滚动、悬停、点击 | `.nav-links a.active`、`.nav-indicator` | 当前板块高亮与指示器滑动 |
 | 导航吸顶与进度 | 滚动 | `.nav.is-scrolled`、`#navProgress` | 导航变矮、页面滚动进度条 |
 | 移动端菜单 | 点击按钮 / 链接 / Esc / 外部点击 | `#menuToggle[aria-expanded]`、`#mobileMenu.is-open` | 全屏或抽屉式菜单显隐 |
+| 交互引导提示 | 各板块 `.sec-desc` 内的 `.interact-hint` 静态提示 | `.interact-hint`（01 年代、02 金点/标签、03 诗签、04 路线模式、06 开始答题） | 在操作前告知点击对象与内容联动，圆点复用 `tagPulse` 呼吸 |
 | 滚动揭示 | 元素进入视口 | `.reveal.in` | 淡入上浮；向上滚动时反向滑入 |
 | 数字滚动 | 元素 40% 可见 | `.num[data-count]/[data-dec]` | 统计数字从 0 增至目标值（一次） |
 | 历史时间轴 | 点击 6 个时间节点 | `.history-item.is-active`、`#historyProgress` | 切换古图上的年份/朝代/标题/描述，进度线移动 |
@@ -944,6 +947,7 @@ if (document.readyState === 'loading') {
 | 配色/字体/圆角/缓动 | `css/style.css:1-23`（`:root`），并注意内联 SVG 与 rgba 硬编码 |
 | 响应式断点 | `css/style.css:3388-3920` |
 | 减弱动效策略 | `css/style.css:3922-3961` + `js/app.js:6/248/567/709` |
+| 交互引导标语（点选年代/金点/诗签/路线/开始答题） | `index.html:161`、`228`、`289`、`367`、`785`；样式 `css/style.css:3974-4001` |
 | 图片版权与资料说明（含金句及文化思想引文出处） | `index.html:854-862` |
 | 页脚年份 | 自动取当前年份（`js/app.js:954-955`） |
 
