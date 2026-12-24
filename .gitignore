@@ -5,6 +5,9 @@
 .screenshots/
 .trae-html-share-packages/
 
+# 参赛/提交材料（不随网页仓库提交）
+*.xlsx
+
 # 系统与临时文件
 Thumbs.db
 Desktop.ini

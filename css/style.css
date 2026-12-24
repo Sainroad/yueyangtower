@@ -3959,3 +3959,14 @@ body.is-ready .hero-bottom { animation: heroUp 0.9s 0.7s var(--ease) both; }
     display: none !important;
   }
 }
+
+/* 极光渐变层缓慢漂浮（body::before 引用） */
+@keyframes auroraDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  100% {
+    transform: translate3d(1.5%, 1%, 0) scale(1.03);
+  }
+}
